@@ -1,0 +1,755 @@
+<title>TutorTod Students Landing Page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: v4. Our v3 design system and hero (visual + floating cards, no form); content from the management reference (6 Nov 2026). Every CTA goes to /en/send-otp.
+   Colours and type taken from tutortod.com (site screenshots, Oct 2026): primary green, secondary yellow, tertiary cream, system sans-serif. */
+:root{
+  --green:#41A135;      /* primary: hero, buttons, highlights */
+  --green-dk:#1E8A3C;   /* button hover, dark accents (site sign-in button) */
+  --green-tint:#DCE8CC; /* icon tiles (site "Our mission" tiles) */
+  --mint:#F0F6F0;       /* header background (site header) */
+  --yellow:#E0D014;     /* secondary: headline highlight, CTA on green */
+  --yellow-dk:#C9BA0C;
+  --cream:#EDECD9;      /* tertiary: alternating section background */
+  --white:#FFFFFF;
+  --ink:#101828;        /* headings */
+  --text:#374151;       /* body */
+  --muted:#6B7280;
+  --line:#DEDCC6;
+  --note-bg:#101828; --note-fg:#EEF2EA;
+  --font:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --r:16px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6}
+h1,h2,h3{color:var(--ink);line-height:1.15;margin:0;text-wrap:balance;font-weight:700}
+p{margin:0}
+a{color:var(--green-dk)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- review bar (not part of page) ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--note-bg)}
+.review{background:var(--note-bg);color:var(--note-fg);font-size:13px;position:sticky;top:env(safe-area-inset-top,0px);z-index:50}
+.review .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:9px}
+.review b{font-family:var(--mono);color:var(--yellow);font-weight:600;letter-spacing:.05em}
+.review .sp{flex:1}
+.review label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.review input{accent-color:var(--yellow);width:16px;height:16px}
+
+/* ---------- notes layer ---------- */
+.note{display:none;background:var(--note-bg);color:var(--note-fg);border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.5;margin-top:22px;text-align:left}
+body.notes .note{display:block}
+.note h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--yellow);margin:0 0 6px;font-weight:600}
+.note ul{margin:0;padding-left:18px}.note li+li{margin-top:3px}
+.note code{font-family:var(--mono);font-size:12px;background:#2A3546;padding:1px 5px;border-radius:4px}
+.note .w{color:#F7E58A}
+
+/* ---------- placeholders ---------- */
+.ph{border:2px dashed #A9C59F;border-radius:var(--r);background:repeating-linear-gradient(135deg,#F3F7EF 0 12px,#EAF1E4 12px 24px);display:flex;align-items:center;justify-content:center;text-align:center;color:#55704E;font-family:var(--mono);font-size:12px;padding:18px;max-width:100%}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;font-weight:700;font-size:17px;padding:16px 28px;text-decoration:none;transition:background .15s,transform .15s;border:0;cursor:pointer;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:18px;height:18px}
+.btn-yellow{background:var(--yellow);color:var(--ink)}
+.btn-yellow:hover{background:var(--yellow-dk)}
+.btn-green{background:var(--green);color:var(--white)}
+.btn-green:hover{background:var(--green-dk)}
+.btn-sm{padding:10px 18px;font-size:14.5px;border-radius:10px}
+.cta-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:14px}
+.cta-meta span{display:inline-flex;gap:6px;align-items:center}
+.cta-meta span::before{content:"✓";font-weight:800}
+
+/* ---------- header ---------- */
+.site-h{background:var(--mint);border-bottom:4px solid var(--green)}
+.site-h .wrap{display:flex;align-items:center;gap:14px;padding-block:12px}
+.logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:22px;letter-spacing:-.01em}
+.logo svg{width:30px;height:34px;flex:none}
+.logo .t1{color:var(--green)}.logo .t2{color:var(--ink)}
+.site-h .sp{flex:1}
+.lang{font-size:14px;color:var(--ink);text-decoration:none;border:1px solid #CFE0CB;background:var(--white);border-radius:999px;padding:6px 12px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--green);color:var(--white);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-block:64px 72px;position:relative;z-index:1}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E6F3E2}
+.hero .eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px rgba(224,208,20,.25)}
+.hero h1{color:var(--white);font-size:clamp(36px,5.2vw,60px);margin-top:16px;letter-spacing:-.02em}
+.hero h1 .hl{color:var(--yellow)}
+.hero .sub{font-size:19px;color:#F0F8EE;max-width:33em;margin-top:18px}
+.hero .btn{margin-top:28px}
+.hero .cta-meta{color:#E6F3E2}
+.hero .cta-meta span::before{color:var(--yellow)}
+.hero-vis{position:relative}
+.hero-vis .ph{height:400px;background:repeating-linear-gradient(135deg,#4DAA41 0 12px,#47A43B 12px 24px);border-color:#8FCB84;color:#E6F3E2}
+.float{position:absolute;background:var(--white);color:var(--ink);border-radius:14px;padding:12px 16px;box-shadow:0 14px 30px -12px rgba(16,24,40,.45);display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.3}
+.float b{display:block;font-size:20px}
+.float .ic{width:38px;height:38px;border-radius:10px;background:var(--green-tint);display:grid;place-items:center;flex:none}
+.float .ic svg{width:20px;height:20px;stroke:var(--green-dk)}
+.f1{left:-24px;top:34px}.f2{right:-18px;top:46%}.f3{left:18px;bottom:-20px}
+.hero .blob{position:absolute;border-radius:50%;background:var(--white);opacity:.06}
+.b1{width:520px;height:520px;right:-160px;top:-200px}.b2{width:260px;height:260px;left:-90px;bottom:-140px}
+
+/* ---------- USP band ---------- */
+.usp{background:var(--ink);color:var(--white)}
+.usp .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-block:30px}
+.usp div{padding:6px 20px;border-left:1px solid #2C3648}
+.usp div:first-child{border-left:0;padding-left:0}
+.usp strong{display:block;font-size:clamp(30px,3.6vw,42px);line-height:1.05;color:var(--yellow);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.usp span{display:block;font-size:14.5px;color:#C9D2DF;margin-top:6px}
+
+/* ---------- sections ---------- */
+section.s{padding-block:84px}
+.cream{background:var(--cream)}
+.head{max-width:720px}
+.head.c{margin:0 auto;text-align:center}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.head h2{font-size:clamp(30px,3.8vw,44px);margin-top:10px;letter-spacing:-.015em}
+.head h2 .g{color:var(--green)}
+.head p{font-size:18px;color:var(--text);margin-top:14px}
+.center{display:flex;flex-direction:column;align-items:center;margin-top:40px;text-align:center}
+.center .cta-meta{justify-content:center;color:var(--muted)}
+.center .cta-meta span::before{color:var(--green)}
+
+/* icon tile */
+.ic{width:48px;height:48px;border-radius:12px;background:var(--green-tint);display:grid;place-items:center;flex:none}
+.ic svg{width:24px;height:24px;fill:none;stroke:var(--green-dk);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* benefits */
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.bcard{background:var(--white);border-radius:var(--r);padding:26px;display:grid;gap:12px;align-content:start}
+.bcard h3{font-size:20px}
+.bcard p{font-size:15.5px;color:var(--text)}
+.bcard.hero-card{background:var(--green);color:var(--white)}
+.bcard.hero-card h3{color:var(--white)}
+.bcard.hero-card p{color:#EAF6E6}
+.bcard.hero-card .ic{background:rgba(255,255,255,.18)}
+.bcard.hero-card .ic svg{stroke:var(--yellow)}
+
+/* compare */
+.compare{margin-top:44px;overflow-x:auto;border-radius:var(--r);border:1px solid var(--line)}
+.compare table{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}
+.compare th,.compare td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.compare thead th{font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.compare thead th:nth-child(2){color:var(--muted)}
+.compare thead th:nth-child(3){background:var(--green);color:var(--white)}
+.compare td:first-child{font-weight:700;color:var(--ink);width:26%}
+.compare td:nth-child(2){color:var(--muted)}
+.compare td:nth-child(3){background:#F3F8EF;color:var(--ink);font-weight:600}
+.compare tr:last-child td{border-bottom:0}
+.x,.ok{display:inline-block;width:20px;font-weight:800}
+.x{color:#B4423A}.ok{color:var(--green)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px;position:relative}
+.steps::before{content:"";position:absolute;top:30px;left:16%;right:16%;border-top:3px dashed #B9D7B0;z-index:0}
+.step{position:relative;z-index:1;text-align:center;padding:0 10px}
+.step .n{width:60px;height:60px;border-radius:50%;background:var(--green);color:var(--white);font-size:26px;font-weight:800;display:grid;place-items:center;margin:0 auto;box-shadow:0 0 0 8px var(--white)}
+.step h3{font-size:21px;margin-top:20px}
+.step p{font-size:15.5px;margin-top:8px}
+.step .t{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--green-dk);background:var(--green-tint);border-radius:999px;padding:4px 12px}
+
+/* earnings */
+.earn{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.bullets{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.bullets li{display:flex;gap:14px;align-items:flex-start}
+.bullets b{display:block;color:var(--ink);font-size:16.5px}
+.bullets span{font-size:15.5px}
+.ex{background:var(--white);border-radius:20px;padding:28px;border:1px solid var(--line)}
+.ex .lbl{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ex h3{font-size:22px;margin-top:6px}
+.ex dl{margin:20px 0 0;display:grid;gap:10px}
+.ex .r{display:flex;justify-content:space-between;gap:12px;font-size:16px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.ex dt{color:var(--text)}.ex dd{margin:0;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.ex .tot{display:flex;justify-content:space-between;align-items:center;background:var(--green);color:var(--white);border-radius:12px;padding:16px 18px;margin-top:16px}
+.ex .tot{gap:12px}.ex .tot b{font-size:clamp(24px,7vw,30px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ex small{display:block;font-size:12.5px;color:var(--muted);margin-top:12px}
+.ex .tot small{color:#E6F3E2;margin-top:2px;font-size:13px}
+.calc{display:grid;gap:14px;margin-top:20px;padding:16px;background:var(--cream);border-radius:14px}
+.calc .in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.calc label{font-weight:600;color:var(--ink);font-size:15px;min-width:0}
+.stepper{display:inline-flex;align-items:center;background:var(--white);border:1.5px solid #CFE0CB;border-radius:10px;overflow:hidden}
+.stepper button{width:40px;height:42px;border:0;background:var(--white);color:var(--green-dk);font-size:22px;font-weight:700;cursor:pointer;line-height:1}
+.stepper button:hover{background:var(--mint)}
+.stepper .pre{font-size:13px;font-weight:700;color:var(--muted);padding-left:6px}
+.stepper input{width:64px;height:42px;border:0;text-align:center;font:inherit;font-weight:700;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums;background:transparent;-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper input:focus{outline:none;background:#F3F8EF}
+
+/* tools */
+.tools{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}
+.tlist{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin-top:28px}
+.tlist > div{display:flex;gap:14px;align-items:flex-start}
+.tlist b{display:block;color:var(--ink);font-size:16px}
+.tlist span{font-size:14.5px}
+
+/* credibility */
+.cred{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+.cred div{background:var(--white);border-radius:var(--r);padding:22px;text-align:center;display:grid;gap:10px;justify-items:center}
+.cred b{color:var(--ink);font-size:16.5px}
+.cred span{font-size:14.5px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.quotes .ph{height:150px;background:repeating-linear-gradient(135deg,#F6F5EA 0 12px,#EFEEDF 12px 24px);border-color:#CFCCAE;color:#7A775C}
+
+/* requirements */
+.req{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;font-size:16px}
+.checks li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.subjects{background:var(--cream);border-radius:20px;padding:28px}
+.subjects h3{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{background:var(--white);border:1.5px solid #D2DFC6;border-radius:999px;padding:8px 16px;font-weight:600;color:var(--ink);font-size:15px}
+.chip.soon{color:var(--muted);border-style:dashed;background:transparent}
+.subjects p{font-size:14.5px;margin-top:14px}
+
+/* faq */
+.faq{max-width:840px;margin:40px auto 0;display:grid;gap:12px}
+.faq details{background:var(--white);border-radius:14px;padding:4px 22px}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:700;font-size:17px;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--green);font-size:24px;line-height:1;font-weight:500}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:18px;font-size:15.5px}
+
+/* final */
+.final{background:var(--green);border-radius:24px;padding:56px 32px;text-align:center;color:var(--white);position:relative;overflow:hidden}
+.final h2{color:var(--white);font-size:clamp(30px,4vw,46px)}
+.final h2 .hl{color:var(--yellow)}
+.final p{font-size:18px;color:#EAF6E6;margin-top:12px}
+.final .btn{margin-top:28px}
+.final .cta-meta{justify-content:center;color:#E6F3E2}
+.final .cta-meta span::before{color:var(--yellow)}
+.final::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--white);opacity:.06;right:-90px;top:-120px}
+
+footer{background:var(--mint);padding-block:26px;font-size:14px;color:var(--muted);margin-top:84px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+footer a{color:var(--muted)}
+footer .sp{flex:1}
+
+.sticky{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--white);box-shadow:0 -8px 24px -12px rgba(16,24,40,.25);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sticky .btn{width:100%}
+
+/* spec appendix */
+.spec{display:none;background:var(--note-bg);color:var(--note-fg)}
+body.notes .spec{display:block}
+.spec h2{color:var(--yellow);font-size:30px}
+.spec h3{font-family:var(--mono);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--yellow);margin:28px 0 10px}
+.spec p,.spec li{font-size:14.5px}
+.spec ul,.spec ol{margin:0;padding-left:20px}.spec li+li{margin-top:5px}
+.spec code{font-family:var(--mono);font-size:12.5px;background:#2A3546;padding:1px 5px;border-radius:4px}
+.tbl{overflow-x:auto;border:1px solid #2C3648;border-radius:10px}
+.tbl table{border-collapse:collapse;width:100%;min-width:620px;font-size:13.5px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid #2C3648;vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:11.5px;color:var(--yellow);letter-spacing:.05em}
+
+@media (max-width:960px){
+  .hero .wrap,.earn,.tools,.req{grid-template-columns:1fr;gap:36px}
+  .hero-vis .ph{height:300px}
+  .f1{left:8px}.f2{right:8px}
+  .bgrid,.cred{grid-template-columns:1fr 1fr}
+  .usp .wrap{grid-template-columns:1fr 1fr;row-gap:20px}
+  .usp div:nth-child(3){border-left:0;padding-left:0}
+}
+@media (max-width:600px){
+  section.s{padding-block:56px}
+  .hero .wrap{padding-block:40px 56px}
+  .hero .btn,.center .btn,.final .btn{width:100%}
+  .bgrid,.cred,.quotes,.tlist{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:34px}
+  .steps::before{display:none}
+  .site-h .btn{display:none}
+  .float{font-size:13px;padding:10px 12px}.float b{font-size:17px}
+  .f2{display:none}
+  .sticky{display:block}
+  footer{padding-bottom:100px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* ---------- student page additions ---------- */
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.pick{background:var(--white);border-radius:20px;padding:28px;border:1px solid var(--line)}
+.pick .lbl{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pick h3{font-size:22px;margin-top:6px}
+.pick fieldset{border:0;padding:0;margin:20px 0 0}
+.pick legend{font-weight:700;color:var(--ink);font-size:15px;margin-bottom:10px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{cursor:pointer}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts span{display:inline-block;border:1.5px solid #CFE0CB;background:var(--white);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14.5px;color:var(--ink);transition:background .15s,border-color .15s}
+.opts label:hover span{background:var(--mint)}
+.opts input:checked+span{background:var(--green);border-color:var(--green);color:var(--white)}
+.opts input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+.match{margin-top:22px;background:var(--green);color:var(--white);border-radius:14px;padding:18px 20px}
+.match small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E6F3E2}
+.match p{font-size:17px;font-weight:600;margin-top:4px;color:var(--white)}
+.match ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px;font-size:14.5px;color:#EAF6E6}
+.match li::before{content:"✓ ";color:var(--yellow);font-weight:800}
+.pick small.disc{display:block;font-size:12.5px;color:var(--muted);margin-top:12px}
+@media (max-width:960px){.picker{grid-template-columns:1fr;gap:36px}}
+/* ---------- v4 additions (management content) ---------- */
+.hero .who{margin-top:20px;font-size:14.5px;color:#E6F3E2;max-width:34em}
+.hero .who b{color:var(--white)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.card{background:var(--white);border-radius:var(--r);padding:26px;display:grid;gap:12px;align-content:start;border:1px solid var(--line)}
+.card h3{font-size:20px}.card p{font-size:15.5px}
+.card .tag{font-size:12.5px;font-weight:700;color:var(--green-dk);background:var(--green-tint);border-radius:999px;padding:3px 10px;justify-self:start}
+.seg{display:inline-flex;background:var(--white);border:1.5px solid #CFE0CB;border-radius:10px;padding:3px;gap:3px}
+.calc .seg label{cursor:pointer;font-size:14px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:inline-block;padding:7px 14px;border-radius:8px;font-weight:700;font-size:14px;color:var(--ink)}
+.seg input:checked+span{background:var(--green);color:var(--white)}
+.seg input:focus-visible+span{outline:3px solid var(--yellow)}
+.calc .in[hidden]{display:none}
+.cur{font:inherit;font-weight:700;font-size:14px;border:1.5px solid #CFE0CB;border-radius:8px;padding:9px 8px;background:var(--white);color:var(--ink)}
+.permit{margin-top:18px;font-size:14.5px;background:var(--white);border-radius:12px;padding:14px 16px;border-left:4px solid var(--yellow)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.sb{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:10px;align-content:start}
+.sb h3{font-size:20px}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;justify-self:start}
+.st i{width:8px;height:8px;border-radius:50%}
+.st.rec{background:#FFF4D6;color:#7A5A00}.st.rec i{background:#E0A800}
+.st.ver{background:var(--green-tint);color:var(--green-dk)}.st.ver i{background:var(--green)}
+.st.open{background:var(--green);color:var(--white)}.st.open i{background:var(--yellow)}
+.sb p{font-size:15px}
+.why{max-width:760px;margin:28px auto 0;background:var(--white);border-left:4px solid var(--yellow);border-radius:12px;padding:18px 22px;font-size:16px}
+.perks{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+.perk{display:flex;gap:14px;align-items:flex-start;background:var(--white);border-radius:var(--r);padding:22px}
+.perk b{display:block;color:var(--ink);font-size:17px}.perk span{font-size:15.5px}
+.goals{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.goal{background:var(--white);border:2px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:10px;align-content:start;text-align:left;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
+.goal:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 12px 24px -16px rgba(16,24,40,.35)}
+.goal h3{font-size:19px}.goal p{font-size:15px}
+.goal .gpick{font-size:14px;font-weight:700;color:var(--green-dk)}
+.goal-out{max-width:640px;margin:28px auto 0;background:var(--green);color:var(--white);border-radius:16px;padding:20px 22px;text-align:center}
+.goal-out small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E6F3E2}
+.goal-out p{font-size:18px;font-weight:600;margin-top:4px;color:var(--white)}
+.goal-out .btn{margin-top:14px}
+@media (max-width:960px){.grid3,.board{grid-template-columns:1fr}.perks{grid-template-columns:1fr}.goals{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.goals{grid-template-columns:1fr}.goal-out .btn{width:100%}}
+.mark{background:var(--yellow);color:var(--ink);font-weight:700;padding:.05em .3em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* main landing nav & audience brief sections */
+.site-nav{display:flex;gap:18px;align-items:center;margin-left:24px}
+.site-nav a{font-size:14.5px;font-weight:700;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:8px}
+.site-nav a:hover{background:var(--mint);color:var(--green-dk)}
+.brief-box{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.brief-box.alt{background:var(--cream)}
+.brief-points{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.brief-points li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--text)}
+.brief-points li::before{content:"✓";color:var(--green);font-weight:800;flex-shrink:0}
+.brief-cta{background:var(--mint);border-radius:14px;padding:24px;display:grid;gap:14px;align-content:start}
+.brief-cta h3{font-size:20px;color:var(--ink)}
+.brief-cta p{font-size:14.5px;color:var(--muted)}
+@media(max-width:860px){.site-nav{display:none}.brief-box{grid-template-columns:1fr}}
+
+
+/* platform footer (matches live TutorTod footer) */
+.site-footer{background:linear-gradient(to bottom,#edecd9 0%,rgba(65,161,53,.06) 60%,rgba(65,161,53,.1) 100%);padding:56px 0 28px;font-size:14px;color:#4B5563;margin-top:84px;text-align:left}
+.site-footer .fw{max-width:1200px;margin:0 auto;padding:0 24px}
+.site-footer .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1.6fr;gap:40px}
+.site-footer h4{font-size:15px;font-weight:600;color:#111827;margin:0 0 14px}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.site-footer a{color:#4B5563;text-decoration:none}
+.site-footer a:hover{opacity:.7}
+.site-footer .brand{font-size:24px;font-weight:700;display:inline-block;margin-bottom:14px;text-decoration:none}
+.site-footer .brand .g{color:#287021}
+.site-footer .brand .k{color:#111827}
+.site-footer .tag{max-width:320px;color:#4B5563}
+.site-footer .fbot{margin-top:48px;padding-top:24px;border-top:1px solid rgba(65,161,53,.15);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.site-footer .fbot a{color:#287021;font-weight:500}
+@media(max-width:860px){.site-footer .fgrid{grid-template-columns:1fr 1fr}}
+
+/* contact section (added) */
+.cform{max-width:560px;margin:36px auto 0;display:grid;gap:14px}
+.cform label{display:grid;gap:6px;font-weight:700;font-size:15px;color:var(--ink)}
+.cform input,.cform textarea{font:inherit;font-weight:400;padding:13px 14px;border:1.5px solid #d6ddd8;border-radius:10px;background:var(--white);color:var(--ink)}
+.cform input:focus,.cform textarea:focus{outline:3px solid var(--yellow);outline-offset:1px;border-color:var(--green)}
+.cform .btn{justify-self:start}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="frog" viewBox="0 0 40 46">
+    <ellipse cx="20" cy="35" rx="12.5" ry="10" fill="#41A135"/>
+    <ellipse cx="20" cy="18.5" rx="14" ry="9" fill="#41A135"/>
+    <circle cx="12" cy="10" r="6.5" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+    <circle cx="28" cy="10" r="6.5" fill="#fff" stroke="#101828" stroke-width="1.4"/>
+    <circle cx="12.8" cy="10.8" r="3.3" fill="#101828"/>
+    <circle cx="27.2" cy="10.8" r="3.3" fill="#101828"/>
+    <path d="M12 24.5 L20 28 L12 31.5 Z M28 24.5 L20 28 L28 31.5 Z" fill="#E0D014"/>
+    <circle cx="20" cy="28" r="2.2" fill="#C9BA0C"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="review" role="region" aria-label="Wireframe controls">
+  <div class="wrap">
+    <b>MAIN LANDING PAGE · Students first · Tutor &amp; Parent briefs</b>
+    <span>Unified landing page · <code style="font-family:var(--mono)">/en</code> · links to detailed Tutor &amp; Parent pages</span>
+    <span class="sp"></span>
+    <label><input type="checkbox" id="notesToggle"> Show CRO &amp; dev notes</label>
+
+<div class="note" class="note" style="max-width:980px;margin:16px auto">
+  <h4>Platform-truth revision (6 Dec 2026)</h4>
+  <ul>
+    <li><b>Removed from visitor-facing copy</b> (not on platform / not agreed to market): concierge matching (TutorTod picks the tutor); schedule selection at purchase; student-chosen 1:1 vs group / bring-a-friend; interactive whiteboard; dedicated notes product; student preferred class language; WhatsApp.</li>
+    <li><b>Kept / rephrased to live behaviour:</b> browse tutors; view schedules; purchase; chat after purchase; contact form before purchase; subject-based Admin verification; live browser classes; tutor file attachments; academies via contact form.</li>
+    <li><b>Not on the platform — do not include in marketing copy:</b> concierge / request-a-tutor matching · schedule selection at purchase · student-driven group / bring-a-friend · whiteboard · live recording · dedicated notes · student preferred class language · parent sit-in / read chat · WhatsApp support.</li>
+  </ul>
+</div>
+
+  </div>
+</div>
+
+<header class="site-h">
+  <div class="wrap">
+    <a class="logo" href="./index.html" aria-label="TutorTod home"><svg><use href="#frog"/></svg><span><span class="t1">Tutor</span><span class="t2">Tod</span></span></a>
+    <nav class="site-nav" aria-label="Pages"><a href="./index.html" class="active">For Students</a><a href="./tutortod-tutor-lp-v6.html">For Tutors</a><a href="./tutortod-parent-lp-v8.html">For Parents</a><a href="#contact">Contact us</a></nav>
+    <span class="sp"></span>
+    <a class="lang" href="#top" lang="ar">العربية</a>
+    <a class="btn btn-green btn-sm reg" href="https://www.tutortod.com/en/send-otp" data-loc="header">Find a tutor <svg><use href="#arrow"/></svg></a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="students">
+  <span class="blob b1"></span><span class="blob b2"></span>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i>Now opening · For students who want more · Free to join</span>
+      <h1>School gives you the hours. <span class="hl">What do you want to do with the extra ones?</span></h1>
+      <p class="sub">Get ahead of your class, go deeper in the subject you love, or learn something your school does not teach. Browse verified tutors for your subject, view available schedules, and join live online classes from your browser. Class language depends on the tutor's proficiency.</p>
+      <a class="btn btn-yellow reg" href="https://www.tutortod.com/en/send-otp" data-loc="hero">Find a tutor <svg><use href="#arrow"/></svg></a>
+      <div class="cta-meta"><span>Free to join</span><span>Browse tutors and view schedules</span><span>Nothing to install</span></div>
+      <p class="who"><b>Students:</b> free to join, browse tutors and view schedules before you purchase. Can't find the class you need? Request one from a tutor.</p>
+    </div>
+    <div class="hero-vis">
+      <img src="./student_hero.jpeg" alt="Student learning online on TutorTod" style="width:100%;height:400px;object-fit:cover;border-radius:var(--r);display:block;box-shadow:0 20px 44px -18px rgba(16,24,40,.45)" onerror="this.onerror=null;this.src='https://mjalahmed.github.io/tutortod-wireframes/student_hero.jpeg'">
+      <div class="float f1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span><b>Get ahead</b>at your own pace</span></div>
+      <div class="float f2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 2 3.5-.3.8 3.4 3 1.9-1.3 3.3 1.3 3.3-3 1.9-.8 3.4L15 20l-3 2-3-2-3.5.3-.8-3.4-3-1.9L3 11.7 1.7 8.4l3-1.9.8-3.4L9 4z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span><b>Verified</b>tutors only</span></div>
+      <div class="float f3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span><b>Live classes</b>evenings and weekends available</span></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="note" style="margin:0 0 28px">
+    <h4>Hero · written to the student, framed as ambition</h4>
+    <ul>
+      <li><b>Not a word about falling behind.</b> The parent page starts from a problem; this page starts from appetite: extra hours, what will you do with them. A student who is struggling can still use it without being labelled.</li>
+      <li><b>Same launch rules.</b> No tutors shown, no prices, no counts.</li>
+      <li><b>Who campaigns can reach.</b> Google and Meta don't allow targeting under-18s, so paid traffic here is 18+ (final-year and university students). The page also works for younger students arriving from schools, parents or friends.</li>
+      <li><b>Tone.</b> Plain, direct, respectful. No slang, no emoji.</li>
+      <li class="w">⚠ Confirm with TutorTod: minimum age for a student account.</li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- DAY-ONE FACTS -->
+<div class="usp">
+  <div class="wrap">
+    <div><strong>Free</strong><span>to join and browse tutors</span></div>
+    <div><strong>Verified</strong><span>subjects approved by Admin from submitted documents</span></div>
+    <div><strong>Live</strong><span>classes in the browser, nothing to install</span></div>
+    <div><strong>EN + عربي</strong><span>site in English or Arabic; class language follows the tutor</span></div>
+  </div>
+  <div class="wrap"><div class="note" style="margin:0 0 24px"><h4>Facts band</h4><ul><li>Four things true on day one, no numbers. "Your pace" replaces "Live" because control over pace and format is what a motivated student wants that school can't give.</li></ul></div></div>
+</div>
+
+<!-- GOALS (interactive) -->
+<section class="s cream">
+  <div class="wrap">
+    <div class="head c"><div class="kicker">What do you want to do?</div><h2>Pick the one <span class="g">that sounds like you</span></h2><p>Tap the one that fits and get started.</p></div>
+    <div class="goals">
+      <a class="goal reg" href="https://www.tutortod.com/en/send-otp?goal=get%20ahead%20of%20my%20class" data-goal="get ahead of my class" data-loc="goals"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><h3>Get ahead</h3><p>Cover next term's topics now, so class becomes revision and you can go further.</p><span class="gpick">Choose this →</span></a>
+      <a class="goal reg" href="https://www.tutortod.com/en/send-otp?goal=be%20ready%20for%20my%20exams" data-goal="be ready for my exams" data-loc="goals"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><h3>Be exam-ready</h3><p>IGCSE, A-Level, IB, national exams. Work through past papers with someone who marks them properly.</p><span class="gpick">Choose this →</span></a>
+      <a class="goal reg" href="https://www.tutortod.com/en/send-otp?goal=go%20deeper%20in%20a%20subject%20I%20love" data-goal="go deeper in a subject I love" data-loc="goals"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><h3>Go deeper</h3><p>Physics beyond the syllabus, the maths behind the maths, writing that actually says something.</p><span class="gpick">Choose this →</span></a>
+      <a class="goal reg" href="https://www.tutortod.com/en/send-otp?goal=learn%20something%20school%20doesn%27t%20teach" data-goal="learn something school doesn't teach" data-loc="goals"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg></span><h3>Learn something new</h3><p>A subject your school does not offer, or the same subject in the language you think in.</p><span class="gpick">Choose this →</span></a>
+    </div>
+    <div class="note"><h4>Goals · the page's interactive element</h4><ul>
+      <li>Four reasons to want a tutor that have nothing to do with struggling. Each card is a button: tapping it opens the registration page with <code>goal</code> in the link, so the follow-up can start from what the student wants. No extra CTA needed. Fires <code>goal_pick</code>.</li>
+      <li class="w">⚠ Exam names (IGCSE, A-Level, IB) are common in Bahrain and UAE schools. Confirm the list with TutorTod.</li></ul></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="s">
+  <div class="wrap">
+    <div class="head c"><div class="kicker">How it works</div><h2>Three steps, and you are in charge of each one</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Create your free account</h3><p>Sign up, then browse tutors and classes for your subject.</p><span class="t">About 2 minutes</span></div>
+      <div class="step"><div class="n">2</div><h3>Browse verified tutors</h3><p>Tutors add subjects and upload eligibility documents. Admin reviews and approves each subject before it appears on the tutor's profile.</p><span class="t">Only approved subjects are shown</span></div>
+      <div class="step"><div class="n">3</div><h3>View schedules, purchase, join live</h3><p>View available schedules before you purchase. After purchase, discuss times with the tutor in chat. Before purchase, contact TutorTod via the contact form if you need help. Join from your browser.</p><span class="t">One class at a time</span></div>
+    </div>
+    <div class="center"><a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp" data-loc="steps">Find a tutor <svg><use href="#arrow"/></svg></a><div class="cta-meta"><span>Free to join</span><span>No commitment until you purchase</span></div></div>
+    <div class="note"><h4>Steps</h4><ul><li>Same process as the parent page, told from the student's side.</li></ul></div>
+  </div>
+</section>
+
+<!-- SUBJECT STATUS BOARD -->
+<section class="s cream">
+  <div class="wrap">
+    <div class="head c"><div class="kicker">Where we are</div><h2>Subjects opening first</h2><p>We are new, and we open one subject at a time so every tutor is properly verified. This is where each one stands today.</p></div>
+    <div class="board" id="board"></div>
+    <div class="why"><b>Straight answer on timing.</b> We would rather have ten verified tutors than a hundred we have not verified. If your subject is still "recruiting", early sign-ups help us prioritise it, and you hear first when it opens.</div>
+    <div class="center"><a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp" data-loc="board">Find a tutor <svg><use href="#arrow"/></svg></a></div>
+    <div class="note"><h4>Status board</h4><ul><li>Same <code>STATUS</code> data as the parent page; keep both in sync from one JSON file. Students respect a straight answer on timing more than a vague "coming soon".</li></ul></div>
+  </div>
+</section>
+
+<!-- CLASSROOM -->
+<section class="s">
+  <div class="wrap tools">
+    <img src="./student_product-screenshot.jpeg" alt="Student view of a live class on TutorTod" style="width:100%;height:360px;object-fit:cover;border-radius:var(--r);display:block;border:1px solid var(--line);box-shadow:0 16px 36px -18px rgba(16,24,40,.22)" onerror="this.onerror=null;this.src='https://mjalahmed.github.io/tutortod-wireframes/student_product-screenshot%20.jpeg'">
+    <div>
+      <div class="kicker">Your classroom</div>
+      <h2 style="font-size:clamp(30px,3.8vw,44px);margin-top:10px">Built for working something out, not watching</h2>
+      <div class="tlist">
+        <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg></span><div><b>Live video class</b><span>Work with your tutor live in the browser</span></div></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><b>Quick quizzes</b><span>Check it stuck before you move on</span></div></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M10 9l5 3-5 3z"/></svg></span><div><b>Files from your tutor</b><span>Tutors can share materials as attachments</span></div></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><b>Phone, tablet or laptop</b><span>Browser only, nothing to install</span></div></div>
+      </div>
+    </div>
+    <div class="note" style="grid-column:1/-1"><h4>Classroom</h4><ul><li>Use a real screenshot with phone view.</li><li><b>Removed:</b> interactive whiteboard and dedicated notes (not on platform). Represent as live video + tutor file attachments only.</li><li><b>Do not show:</b> whiteboard, live recording, or dedicated notes — not on the platform.</li></ul></div>
+  </div>
+</section>
+
+<!-- REQUEST A CLASS -->
+<section class="s">
+  <div class="wrap">
+    <div class="head c"><div class="kicker">Request a class</div><h2>Can't find the class you need? <span class="g">Ask a tutor.</span></h2><p>Send a request with the subject, curriculum and level, your preferred weekly schedule and any notes. The tutor reviews it and can create a class from your request.</p></div>
+    <div class="center"><a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp" data-loc="request_class">Request a class <svg><use href="#arrow"/></svg></a></div>
+    <div class="note"><h4>Request a class · testing environment</h4><ul>
+      <li>Available in the testing environment (client feedback, 10 Dec 2026). Confirm it is live in production before this section is published.</li>
+      <li class="w">⚠ The platform form also asks for class type (Private or Group). Earlier revisions removed student-chosen group classes from copy, so decide whether this stays out of the copy.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- FOUNDING STUDENTS -->
+<section class="s cream">
+  <div class="wrap">
+    <div class="head c"><div class="kicker">Founding students</div><h2>What you get for being early</h2><p>We are small right now. That is worth something to you.</p></div>
+    <div class="perks">
+      <div class="perk"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>First in line</b><span>When a tutor is approved in your subject, the earliest sign-ups hear first.</span></div></div>
+      <div class="perk"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><div><b>Times that fit your week</b><span>We ask new tutors to open slots that fit early students' weeks, including evenings and weekends (ops commitment — confirm before publish).</span></div></div>
+      <div class="perk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Talk to the team</b><span>Reach TutorTod through the contact form before you purchase if you need help choosing a tutor or schedule.</span></div></div>
+      <div class="perk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg></span><div><b>You influence what opens next</b><span>Early interest in a subject helps us decide what to recruit for next.</span></div></div>
+    </div>
+    <div class="center"><a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp" data-loc="founding">Find a tutor <svg><use href="#arrow"/></svg></a></div>
+    <div class="note"><h4>Founding students</h4><ul>
+      <li><b>Removed:</b> bring-a-friend / student-driven group placement (tutors set capacity). Replaced with contact-form help. Do not put back until the product supports it.</li>
+      <li class="w">⚠ Confirm all four with TutorTod; delete any the team won't do.</li></ul></div>
+  </div>
+</section>
+
+
+<!-- ACADEMIES -->
+<section>
+  <div class="wrap">
+    <div class="head c"><div class="kicker">Academies</div><h2>Run courses with TutorTod</h2><p>Academy owners who want to collaborate and offer courses can reach the TutorTod team through the contact form. Admin creates the academy account and shares login details so you can manage the academy profile and add courses.</p></div>
+    <div class="center"><a class="btn btn-green" href="#contact">Contact TutorTod <svg><use href="#arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="s">
+  <div class="wrap">
+    <div class="head c"><div class="kicker">FAQ</div><h2>Questions Students Ask</h2></div>
+    <div class="faq">
+      <details open><summary>Can I request a class?</summary><p>Yes. Choose a subject, curriculum and level, propose your preferred weekly schedule, and add any notes. The tutor reviews your request and can create a class from it.</p></details>
+      <details><summary>How much do I need to pay for a class?</summary><p>Joining is free. Each tutor sets a price per class and it is shown before you purchase. One class at a time, no package or subscription.</p></details>
+      <details><summary>Can I choose the times?</summary><p>You can view available schedules before purchase. For schedule questions before purchasing, contact TutorTod support via the contact form. After purchasing, discuss schedules with the tutor through chat.</p></details>
+      <details><summary>What is a "verified" tutor?</summary><p>It means the subjects the tutor added have been reviewed and approved by Admin based on the documents they submitted. Only approved subjects appear on the tutor's profile, and tutors can run classes only for approved subjects.</p></details>
+      <details><summary>What if the tutor is not for me?</summary><p>Say so, and we help you find another. You are not tied to anyone; you purchase one class at a time.</p></details>
+    </div>
+    <div class="note" style="max-width:840px;margin-left:auto;margin-right:auto"><h4>FAQ</h4><ul><li>Per stakeholder: Q1 replaced (request a class). Q2 removed. Q3 kept. Q4 rephrased (view schedules / contact / chat). Q5 clarified (subject Admin approval). Q6 kept. Q7 and Q8 removed.</li><li>Dev: add FAQPage schema.</li></ul></div>
+  </div>
+</section>
+
+
+<!-- TUTOR BRIEF -->
+<section class="s cream" id="tutors">
+  <div class="wrap">
+    <div class="brief-box">
+      <div>
+        <div class="kicker">For tutors</div>
+        <h2 style="font-size:clamp(28px,3.6vw,40px);margin-top:10px">Teach online on TutorTod, <span style="color:var(--green)">without chasing students or fees</span></h2>
+        <p style="margin-top:12px;font-size:16.5px">TutorTod brings you students, collects payment before every class, and gives you a browser classroom. You set your price; earnings follow the Terms and Conditions.</p>
+        <ul class="brief-points">
+          <li>Free to join and list classes for Admin-approved subjects</li>
+          <li>Students pay before class starts</li>
+          <li>Built-in live video classroom, files, tests and chat in the browser</li>
+          <li>Interactive earnings calculator (Amount for one student × Total number of students)</li>
+        </ul>
+      </div>
+      <div class="brief-cta">
+        <h3>Want to know the tutor journey?</h3>
+        <p>See how you get students, try the earnings calculator, check eligibility requirements, and read the tutor FAQs.</p>
+        <a class="btn btn-green" href="./tutortod-tutor-lp-v6.html">More details <svg><use href="#arrow"/></svg></a>
+        <a class="btn btn-yellow reg" href="https://www.tutortod.com/en/send-otp" data-loc="tutor_brief">Start my application <svg><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARENT BRIEF -->
+<section class="s" id="parents">
+  <div class="wrap">
+    <div class="brief-box alt">
+      <div>
+        <div class="kicker">For parents</div>
+        <h2 style="font-size:clamp(28px,3.6vw,40px);margin-top:10px">Verified tutors for your child, <span style="color:var(--green)">before they teach</span></h2>
+        <p style="margin-top:12px;font-size:16.5px">Browse tutors who have been verified by subject before they teach, view available schedules, and join live online classes from the browser.</p>
+        <ul class="brief-points">
+          <li>Every tutor subject is reviewed and approved by Admin from submitted documents</li>
+          <li>Live online classes in the browser, with support through the contact form and email</li>
+          <li>Pay one class at a time — no commitment until you purchase</li>
+          <li>Support available via the contact form and email</li>
+        </ul>
+      </div>
+      <div class="brief-cta">
+        <h3>Parents' FAQs</h3>
+        <p>Read how tutors are verified, what happens after you join, and the parent FAQs.</p>
+        <a class="btn btn-green" href="./tutortod-parent-lp-v8.html">More details <svg><use href="#arrow"/></svg></a>
+        <a class="btn btn-yellow reg" href="https://www.tutortod.com/en/send-otp" data-loc="parent_brief">Find a tutor <svg><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="wrap">
+  <div class="final">
+    <h2>You have the extra hours. <span class="hl">Browse tutors who are ready.</span></h2>
+    <p>Free to join, browse tutors for your subject, view schedules, and join live from your browser.</p>
+    <a class="btn btn-yellow reg" href="https://www.tutortod.com/en/send-otp" data-loc="final">Find a tutor <svg><use href="#arrow"/></svg></a>
+    <div class="cta-meta"><span>Free to join</span><span>Browse verified tutors</span><span>Live in the browser</span></div>
+  </div>
+  <div class="note"><h4>Final CTA</h4><ul><li>Closes on the hero's idea: the hours are yours, the finding is ours.</li></ul></div>
+</section>
+
+<!-- CONTACT (client item 7). REPLACE the form below with the contact-form markup from https://www.tutortod.com/en#contact so it matches the main site exactly -->
+<section class="s" id="contact">
+  <div class="wrap">
+    <div class="head c"><div class="kicker">Contact us</div><h2>Questions before you purchase?</h2><p>Send us a message and the TutorTod team will get back to you.</p></div>
+    <form class="cform" action="#" method="post">
+      <label>Name<input name="name" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Phone<input type="tel" name="phone"></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn btn-green" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="fw">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="https://www.tutortod.com/en"><span class="g">Tutor</span><span class="k">Tod</span></a>
+        <p class="tag">Your partner in academic excellence. Connect with expert tutors and achieve your learning goals.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="https://www.tutortod.com/en/#how-it-works">How It Works</a></li>
+          <li><a href="https://www.tutortod.com/en/#how-payment-works">Pricing</a></li>
+          <li><a href="https://www.tutortod.com/en/teach">Teach on TutorTod</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://www.tutortod.com/en/#about">About Us</a></li>
+          <li><a href="https://www.tutortod.com/en/#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="https://www.tutortod.com/en/policy/privacy">Privacy Policy</a></li>
+          <li><a href="https://www.tutortod.com/en/policy/cookies">Cookies Policy</a></li>
+          <li><a href="https://www.tutortod.com/en/policy/terms">Website Terms of Use</a></li>
+          <li><a href="https://www.tutortod.com/en/policy/student">Platform Terms and Conditions for Students</a></li>
+          <li><a href="https://www.tutortod.com/en/policy/tutor">Terms and Conditions for Tutors</a></li>
+          <li><a href="https://www.tutortod.com/en/policy/refund">Refund Policy</a></li>
+          <li><a href="https://www.tutortod.com/en/policy/service-delivery">Service Delivery Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 TutorTod. All rights reserved.</span>
+      <a href="https://www.tutortod.com/en/login">Login</a>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky"><a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp" data-loc="sticky_mobile">Find a tutor <svg><use href="#arrow"/></svg></a></div>
+
+<!-- SPEC -->
+<section class="s spec" aria-label="Build specification">
+  <div class="wrap">
+    <h2>Build notes for the development team</h2>
+    <p style="margin-top:10px;max-width:62em">Third page in the set. Same components as the parent page (<code>/en/learn</code>), different reader and framing. No form on this page; every button links to the existing registration page. Content follows the management reference (6 Nov 2026).</p>
+    <h3>Page setup</h3>
+    <ul>
+      <li>URLs: <code>tutortod.com/en/students</code> and <code>tutortod.com/ar/students</code> (right-to-left, Arabic written natively, teen register rather than formal Arabic).</li>
+      <li>Every CTA links to <code>https://www.tutortod.com/en/send-otp</code> plus the visitor's query string. Goal cards also add <code>goal</code>.</li>
+      <li>Recommended: preselect "Student" via <code>?role=student</code>; ask age band, subject and goal after sign-up.</li>
+      <li>Status board: same <code>STATUS</code> JSON as the parent page.</li>
+      <li>Paid traffic: 18+ only on Google and Meta. Do not run under-18 targeting anywhere.</li>
+    </ul>
+    <h3>Tracking (Google Tag Manager)</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Event</th><th>Fires when</th><th>Parameters</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><code>lp_view</code></td><td>Page loads</td><td>page (students), lang, utm_source</td><td>Views</td></tr>
+        <tr><td><code>goal_pick</code></td><td>A goal card is tapped</td><td>goal</td><td>What motivated students want</td></tr>
+        <tr><td><code>cta_click</code></td><td>Any CTA</td><td>cta_location (header, hero, goals, steps, board, founding, final, sticky_mobile)</td><td>Section performance</td></tr>
+        <tr><td><code>student_sign_up</code></td><td>Registration completed as Student</td><td>method, goal (if passed)</td><td><b>Primary conversion at launch</b></td></tr>
+      </tbody>
+    </table></div>
+    <h3>Removed — do not market</h3>
+    <ul>
+      <li>Concierge matching (TutorTod picks the tutor)</li>
+      <li>Select schedule slot at purchase</li>
+      <li>Student-driven 1:1 vs group / bring a friend</li>
+      <li>Whiteboard, live recording, dedicated notes</li>
+      <li>Student preferred language of instruction</li>
+    </ul>
+    <h3>Questions for TutorTod</h3>
+    <ol>
+      <li>Minimum age for a student account; can an 18+ student register and pay alone?</li>
+      <li>Exam boards and curricula tutors will cover (IGCSE, A-Level, IB, national).</li>
+      <li>Confirm founding perks ops will honour (no student-driven group / bring-a-friend placement — not on the platform).</li>
+      <li>Screenshot of a class on a phone.</li>
+    </ol>
+  </div>
+</section>
+
+<script>
+(function(){
+  var STATUS=[
+    {s:'Maths',st:'rec',note:'Recruiting tutors for Grades 1 to 12 and exam prep. Sign up now to hear first when they are approved.'},
+    {s:'English',st:'rec',note:'Recruiting tutors for writing, literature and exam preparation.'},
+    {s:'Science',st:'rec',note:'Physics, Chemistry, Biology and General Science. Recruiting tutors now.'}
+  ];
+  var LABEL={rec:'Recruiting tutors now',ver:'Applications in review',open:'Open: tutors available'};
+  var t=document.getElementById('notesToggle');
+  function apply(){document.body.classList.toggle('notes',t.checked);}
+  t.addEventListener('change',apply);apply();
+  var board=document.getElementById('board');
+  STATUS.forEach(function(x){var d=document.createElement('div');d.className='sb';
+    d.innerHTML='<h3>'+x.s+'</h3><span class="st '+x.st+'"><i></i>'+LABEL[x.st]+'</span><p>'+x.note+'</p>';board.appendChild(d);});
+  /* goal cards: each card links to registration with its goal */
+  var qs=window.location.search;
+  document.querySelectorAll('.goal').forEach(function(b){b.addEventListener('click',function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'goal_pick',goal:b.dataset.goal});});});
+  /* pass UTMs and click IDs to registration */
+  if(qs){document.querySelectorAll('a.reg').forEach(function(a){a.href=a.href+(a.href.indexOf('?')>-1?'&':'?')+qs.slice(1);});}
+})();
+</script>
