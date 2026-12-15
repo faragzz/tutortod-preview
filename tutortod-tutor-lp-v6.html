@@ -71,7 +71,10 @@ body.notes .note{display:block}
 .logo svg{width:30px;height:34px;flex:none}
 .logo .t1{color:var(--green)}.logo .t2{color:var(--ink)}
 .site-h .sp{flex:1}
-.lang{font-size:14px;color:var(--ink);text-decoration:none;border:1px solid #CFE0CB;background:var(--white);border-radius:999px;padding:6px 12px}
+.lang{display:inline-flex;align-items:center;flex:none;white-space:nowrap;line-height:1;font-size:14px;color:var(--ink);border:1px solid #CFE0CB;background:var(--white);border-radius:999px;overflow:hidden}
+.lang a{display:inline-flex;align-items:center;padding:8px 12px;color:inherit;text-decoration:none;line-height:1}
+.lang a[aria-current]{background:var(--green);color:var(--white);font-weight:700}
+.lang a[lang=ar]{font-size:15px}
 
 /* ---------- hero ---------- */
 .hero{background:var(--green);color:var(--white);position:relative;overflow:hidden}
@@ -101,6 +104,9 @@ body.notes .note{display:block}
 .usp div:first-child{border-left:0;padding-left:0}
 .usp strong{display:block;font-size:clamp(30px,3.6vw,42px);line-height:1.05;color:var(--yellow);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .usp span{display:block;font-size:14.5px;color:#C9D2DF;margin-top:6px}
+.usp strong.mix{display:flex;align-items:baseline;gap:.28em;white-space:nowrap}
+.usp strong.mix bdi{font:inherit;line-height:1.05;letter-spacing:0}
+.usp strong.mix bdi[lang=ar]{font-family:"Noto Sans Arabic",Tahoma,"Segoe UI","Geeza Pro",system-ui,sans-serif;font-size:.9em;font-weight:700}
 
 /* ---------- sections ---------- */
 section.s{padding-block:84px}
@@ -403,8 +409,8 @@ body.notes .spec{display:block}
     <a class="logo" href="./index.html" aria-label="TutorTod home"><svg><use href="#frog"/></svg><span><span class="t1">Tutor</span><span class="t2">Tod</span></span></a>
     <nav class="site-nav" aria-label="Pages"><a href="./index.html">For Students</a><a href="./tutortod-tutor-lp-v6.html" class="active">For Tutors</a><a href="./tutortod-parent-lp-v8.html">For Parents</a><a href="#contact">Contact us</a></nav>
     <span class="sp"></span>
-    <a class="lang" href="#top" lang="ar">العربية</a>
-    <a class="btn btn-green btn-sm reg" href="https://www.tutortod.com/en/send-otp" data-loc="header">Start my application <svg><use href="#arrow"/></svg></a>
+    <div class="lang" role="group" aria-label="Language"><a href="#top" lang="en" aria-current="true">English</a><a href="#top" lang="ar" dir="rtl">العربية</a></div>
+    <a class="btn btn-green btn-sm reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="header">Start my application <svg><use href="#arrow"/></svg></a>
   </div>
 </header>
 
@@ -415,10 +421,10 @@ body.notes .spec{display:block}
   <span class="blob b1"></span><span class="blob b2"></span>
   <div class="wrap">
     <div>
-      <span class="eyebrow"><i></i>Founding tutors wanted · Bahrain, UAE &amp; GCC</span>
+      <span class="eyebrow"><i></i>Founding tutors wanted · UAE &amp; Bahrain</span>
       <h1>Get paid to teach online, <span class="hl">without chasing students or fees.</span></h1>
-      <p class="sub">TutorTod brings you students across the Gulf, takes payment before every class and gives you the classroom. You set the price; earnings are paid according to the <span class="mark">Terms and Conditions</span>.</p>
-      <a class="btn btn-yellow reg" href="https://www.tutortod.com/en/send-otp" data-loc="hero">Start my application <svg><use href="#arrow"/></svg></a>
+      <p class="sub">TutorTod brings you students across the UAE and Bahrain, takes payment before every class and gives you the classroom. You set the price; earnings are paid according to the <span class="mark">Terms and Conditions</span>.</p>
+      <a class="btn btn-yellow reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="hero">Start my application <svg><use href="#arrow"/></svg></a>
       <div class="cta-meta"><span>Free to join</span><span>Teach in languages you offer</span><span>Nothing to install</span></div>
       <p class="who"><b>Who can apply:</b> 18+, a diploma or recognised certificate in your subject, and a laptop with a camera. Full requirements below.</p>
     </div>
@@ -447,7 +453,7 @@ body.notes .spec{display:block}
     <div><strong>Set your price</strong><span>earnings per Terms &amp; Conditions</span></div>
     <div><strong>Paid first</strong><span>students pay before the class starts</span></div>
     <div><strong>Free</strong><span>to join and to list your classes</span></div>
-    <div><strong>EN + عربي</strong><span>teach in languages you are proficient in</span></div>
+    <div><strong class="mix"><bdi dir="ltr">EN</bdi><bdi>+</bdi><bdi lang="ar" dir="rtl">عربي</bdi></strong><span>teach in languages you are proficient&nbsp;in</span></div>
   </div>
   <div class="wrap"><div class="note" style="margin:0 0 24px"><h4>Facts band</h4><ul><li>Four facts about how the platform works. The approval time is not promised here; it appears once, as "usually within 3 days", in How it works.</li></ul></div></div>
 </div>
@@ -466,7 +472,7 @@ body.notes .spec{display:block}
       <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2.5-7.5z"/></svg></span><h3>TutorTod brings the students</h3><p>We run the student campaigns on Google, Meta and in schools across Bahrain and the UAE. You teach; we do the marketing.</p><span class="tag">[Launch month] onwards</span></div>
       <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l3 2 3.5-.3.8 3.4 3 1.9-1.3 3.3 1.3 3.3-3 1.9-.8 3.4L15 20l-3 2-3-2-3.5.3-.8-3.4-3-1.9L3 11.7 1.7 8.4l3-1.9.8-3.4L9 4z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Founding tutors go first</h3><p>Tutors approved before launch appear at the top of their subject when student campaigns start, and keep their reviews from day one.</p><span class="tag">Limited to launch subjects</span></div>
     </div>
-    <div class="center"><a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp" data-loc="students">Start my application <svg><use href="#arrow"/></svg></a></div>
+    <div class="center"><a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="students">Start my application <svg><use href="#arrow"/></svg></a></div>
     <div class="note"><h4>How you get students</h4><ul>
       <li>Answers the demand objection with the mechanism (search placement, TutorTod-funded student campaigns, founding-tutor placement) instead of a claim the platform can't prove yet.</li>
       <li><b>Demand line.</b> Once real tutor requests exist, set <code>REQUESTS</code> in the script and a line such as "Families in Bahrain are already asking for Maths tutors" appears under the heading. Hidden until true.</li>
@@ -485,7 +491,7 @@ body.notes .spec{display:block}
       <ul class="bullets">
         <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/></svg></span><div><b>Students you did not have to find</b><span>Search placement and TutorTod's own campaigns.</span></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span><div><b>Money collected before you teach</b><span>Students pay at booking. No reminders, no "next week".</span></div></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg></span><div><b>A classroom you do not pay for</b><span>Live video, files, tests and chat in the browser.</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg></span><div><b>A classroom you do not pay for</b><span>Live video, files, assessments and chat in the browser.</span></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/></svg></span><div><b>Students request classes from you</b><span>A student proposes a subject, weekly schedule and notes. You review the request and can create a class from it.</span></div></li>
       </ul>
     </div>
@@ -493,18 +499,18 @@ body.notes .spec{display:block}
       <div class="lbl">Earnings calculator</div>
       <h3>See what you could earn</h3>
       <div class="calc">
-        <div class="in"><label for="c-price">Amount for one student</label><div style="display:flex;gap:8px;align-items:center"><select class="cur" id="c-cur" aria-label="Currency"><option value="AED">AED</option><option value="BHD">BHD</option><option value="USD">USD</option></select><div class="stepper"><button type="button" data-t="c-price" data-d="-1" aria-label="Lower amount">−</button><input id="c-price" type="number" inputmode="numeric" min="1" max="5000" step="1" value="80"><button type="button" data-t="c-price" data-d="1" aria-label="Raise amount">+</button></div></div></div>
+        <div class="in"><label for="c-price">Amount for one student</label><div style="display:flex;gap:8px;align-items:center"><select class="cur" id="c-cur" aria-label="Currency"><option value="USD">USD</option></select><div class="stepper"><button type="button" data-t="c-price" data-d="-1" aria-label="Lower amount">−</button><input id="c-price" type="number" inputmode="numeric" min="1" max="5000" step="1" value="22"><button type="button" data-t="c-price" data-d="1" aria-label="Raise amount">+</button></div></div></div>
         <div class="in"><label for="c-students">Total number of students</label><div class="stepper"><button type="button" data-t="c-students" data-d="-1" aria-label="Fewer students">−</button><input id="c-students" type="number" inputmode="numeric" min="1" max="50" step="1" value="4"><button type="button" data-t="c-students" data-d="1" aria-label="More students">+</button></div></div>
       </div>
       <dl>
         <div class="r"><dt>Base class price × registered students (Terms and Conditions applied)</dt><dd id="o-class"></dd></div>
       </dl>
       <div class="tot" aria-live="polite"><span>Illustrative class total<small id="o-per"></small></span><b id="o-you"></b></div>
-      <a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp" data-loc="calculator" style="width:100%;margin-top:16px">Start my application <svg><use href="#arrow"/></svg></a>
+      <a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="calculator" style="width:100%;margin-top:16px">Start my application <svg><use href="#arrow"/></svg></a>
     </div>
     <div class="note" style="grid-column:1/-1"><h4>Earnings · CRO notes</h4><ul>
       <li><b>No 20%/80% on page.</b> Stakeholder rule: avoid stating platform fee %; calculator uses Base × registered students = total per T&amp;C.</li>
-      <li><b>Honest defaults.</b> One-to-one AED 80; group reveals students stepper.</li>
+      <li><b>Honest defaults.</b> One-to-one USD 22; group reveals students stepper.</li>
       <li>Dev: fire <code>calculator_used</code> once per session on first change.</li>
       <li class="w">⚠ Confirm currency tutors price in, and payout method/timing (copy points to T&amp;C).</li></ul></div>
   </div>
@@ -519,7 +525,7 @@ body.notes .spec{display:block}
       <div class="step"><div class="n">2</div><h3>Add your subjects and proof</h3><p>Write a short bio, pick your subjects and levels, and upload eligibility documents for each subject. Admin reviews and approves subjects before they appear on your profile.</p><span class="t">Usually within 3 days</span></div>
       <div class="step"><div class="n">3</div><h3>Publish your first class</h3><p>Set your price, schedule and capacity, publish classes for approved subjects, and appear in search.</p><span class="t">You choose the hours</span></div>
     </div>
-    <div class="center"><a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp" data-loc="steps">Start my application <svg><use href="#arrow"/></svg></a><div class="cta-meta"><span>Free to join</span><span>Certificates can be uploaded later</span></div></div>
+    <div class="center"><a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="steps">Start my application <svg><use href="#arrow"/></svg></a><div class="cta-meta"><span>Free to join</span><span>Certificates can be uploaded later</span></div></div>
     <div class="note"><h4>Steps · CRO notes</h4><ul>
       <li>Describes what actually happens on the registration page, so nobody feels tricked after the click.</li>
       <li>"Usually within 3 days" is a norm, not a guarantee, and is stated once.</li>
@@ -546,7 +552,7 @@ body.notes .spec{display:block}
       <h3>Launch subjects</h3>
       <div class="chips"><span class="chip">English</span><span class="chip">Mathematics</span><span class="chip">Physics</span><span class="chip">Chemistry</span><span class="chip">Biology</span><span class="chip">General Science</span><span class="chip soon">More subjects soon</span></div>
       <p>Founding tutors in these subjects are listed first when student campaigns start. If your subject is not here yet, apply anyway and choose "Other"; we open subjects as demand arrives.</p>
-      <a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp" data-loc="subjects" style="margin-top:20px;width:100%">Start my application <svg><use href="#arrow"/></svg></a>
+      <a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="subjects" style="margin-top:20px;width:100%">Start my application <svg><use href="#arrow"/></svg></a>
     </div>
     <div class="note" style="grid-column:1/-1"><h4>Who can apply</h4><ul>
       <li>18+ comes from the Terms for Tutors. The UAE permit note sits with the requirements because it's a real step for the largest audience.</li>
@@ -562,14 +568,14 @@ body.notes .spec{display:block}
     <div>
       <div class="note"><h4>Classroom</h4><ul>
       <li><b>Removed:</b> interactive whiteboard; live class recording. Not on platform.</li>
-      <li><b>OK to show:</b> live video, chat, tests/quizzes if live, file attachments, pre-recorded playlists included in class price.</li>
+      <li><b>OK to show:</b> live video, chat, assessments if live, file attachments, pre-recorded playlists included in class price.</li>
       <li><b>Do not show:</b> whiteboard, live recording, or dedicated notes — not on the platform.</li>
     </ul></div>
       <div class="kicker">Built for teaching</div>
       <h2 style="font-size:clamp(30px,3.8vw,44px);margin-top:10px">Your classroom is included</h2>
       <div class="tlist">
         <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg></span><div><b>Live video class</b><span>Screen sharing, in the browser, nothing to install</span></div></div>
-        <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><b>Tests and quizzes</b><span>Multiple choice, true/false and written answers</span></div></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><b>Assessment</b><span>Multiple choice, true/false and written answers</span></div></div>
         <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M10 9l5 3-5 3z"/></svg></span><div><b>Pre-recorded materials</b><span>Attach pre-recorded sessions/playlists as part of the class price</span></div></div>
         <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Student chat</b><span>Before and after class, on the platform</span></div></div>
       </div>
@@ -609,7 +615,7 @@ body.notes .spec{display:block}
   <div class="final">
     <h2>Be one of the first tutors <span class="hl">students see in your subject.</span></h2>
     <p>Free to join. Students pay before class. Earnings per Terms and Conditions.</p>
-    <a class="btn btn-yellow reg" href="https://www.tutortod.com/en/send-otp" data-loc="final">Start my application <svg><use href="#arrow"/></svg></a>
+    <a class="btn btn-yellow reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="final">Start my application <svg><use href="#arrow"/></svg></a>
     <div class="cta-meta"><span>Free to join</span><span>Paid before you teach</span><span>Set your own price</span></div>
   </div>
   <div class="note"><h4>Final CTA</h4><ul><li>Repeats the one honest urgency on the page: founding-tutor placement.</li></ul></div>
@@ -672,7 +678,7 @@ body.notes .spec{display:block}
   </div>
 </footer>
 
-<div class="sticky"><a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp" data-loc="sticky_mobile">Start my application <svg><use href="#arrow"/></svg></a></div>
+<div class="sticky"><a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="sticky_mobile">Start my application <svg><use href="#arrow"/></svg></a></div>
 
 <!-- SPEC -->
 <section class="s spec" aria-label="Build specification">
@@ -724,7 +730,7 @@ body.notes .spec{display:block}
   (function(){var d=document.getElementById('demand');if(!REQUESTS.length)return;
     d.textContent='Already: '+REQUESTS.map(function(r){return 'families in '+r.country+' are asking for '+r.subjects.join(' and ')+' tutors';}).join('; ')+'.';d.hidden=false;})();
   /* calculator */
-  var DEF={AED:80,BHD:8,USD:22},cur='AED';
+  var DEF={USD:22},cur='USD';
   var fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
   function val(id){var el=document.getElementById(id);var x=parseFloat(el.value);var mn=+el.min,mx=+el.max;if(isNaN(x))x=mn;return Math.min(mx,Math.max(mn,x));}
   function money(n){return cur+' '+fmt.format(Math.round(n));}

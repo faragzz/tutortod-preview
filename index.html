@@ -71,7 +71,10 @@ body.notes .note{display:block}
 .logo svg{width:30px;height:34px;flex:none}
 .logo .t1{color:var(--green)}.logo .t2{color:var(--ink)}
 .site-h .sp{flex:1}
-.lang{font-size:14px;color:var(--ink);text-decoration:none;border:1px solid #CFE0CB;background:var(--white);border-radius:999px;padding:6px 12px}
+.lang{display:inline-flex;align-items:center;flex:none;white-space:nowrap;line-height:1;font-size:14px;color:var(--ink);border:1px solid #CFE0CB;background:var(--white);border-radius:999px;overflow:hidden}
+.lang a{display:inline-flex;align-items:center;padding:8px 12px;color:inherit;text-decoration:none;line-height:1}
+.lang a[aria-current]{background:var(--green);color:var(--white);font-weight:700}
+.lang a[lang=ar]{font-size:15px}
 
 /* ---------- hero ---------- */
 .hero{background:var(--green);color:var(--white);position:relative;overflow:hidden}
@@ -101,6 +104,9 @@ body.notes .note{display:block}
 .usp div:first-child{border-left:0;padding-left:0}
 .usp strong{display:block;font-size:clamp(30px,3.6vw,42px);line-height:1.05;color:var(--yellow);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .usp span{display:block;font-size:14.5px;color:#C9D2DF;margin-top:6px}
+.usp strong.mix{display:flex;align-items:baseline;gap:.28em;white-space:nowrap}
+.usp strong.mix bdi{font:inherit;line-height:1.05;letter-spacing:0}
+.usp strong.mix bdi[lang=ar]{font-family:"Noto Sans Arabic",Tahoma,"Segoe UI","Geeza Pro",system-ui,sans-serif;font-size:.9em;font-weight:700}
 
 /* ---------- sections ---------- */
 section.s{padding-block:84px}
@@ -409,7 +415,7 @@ body.notes .spec{display:block}
     <a class="logo" href="./index.html" aria-label="TutorTod home"><svg><use href="#frog"/></svg><span><span class="t1">Tutor</span><span class="t2">Tod</span></span></a>
     <nav class="site-nav" aria-label="Pages"><a href="./index.html" class="active">For Students</a><a href="./tutortod-tutor-lp-v6.html">For Tutors</a><a href="./tutortod-parent-lp-v8.html">For Parents</a><a href="#contact">Contact us</a></nav>
     <span class="sp"></span>
-    <a class="lang" href="#top" lang="ar">العربية</a>
+    <div class="lang" role="group" aria-label="Language"><a href="#top" lang="en" aria-current="true">English</a><a href="#top" lang="ar" dir="rtl">العربية</a></div>
     <a class="btn btn-green btn-sm reg" href="https://www.tutortod.com/en/send-otp" data-loc="header">Find a tutor <svg><use href="#arrow"/></svg></a>
   </div>
 </header>
@@ -453,7 +459,7 @@ body.notes .spec{display:block}
     <div><strong>Free</strong><span>to join and browse tutors</span></div>
     <div><strong>Verified</strong><span>subjects approved by Admin from submitted documents</span></div>
     <div><strong>Live</strong><span>classes in the browser, nothing to install</span></div>
-    <div><strong>EN + عربي</strong><span>site in English or Arabic; class language follows the tutor</span></div>
+    <div><strong class="mix"><bdi dir="ltr">EN</bdi><bdi>+</bdi><bdi lang="ar" dir="rtl">عربي</bdi></strong><span>site in English or Arabic; class language follows the tutor</span></div>
   </div>
   <div class="wrap"><div class="note" style="margin:0 0 24px"><h4>Facts band</h4><ul><li>Four things true on day one, no numbers. "Your pace" replaces "Live" because control over pace and format is what a motivated student wants that school can't give.</li></ul></div></div>
 </div>
@@ -508,7 +514,7 @@ body.notes .spec{display:block}
       <h2 style="font-size:clamp(30px,3.8vw,44px);margin-top:10px">Built for working something out, not watching</h2>
       <div class="tlist">
         <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg></span><div><b>Live video class</b><span>Work with your tutor live in the browser</span></div></div>
-        <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><b>Quick quizzes</b><span>Check it stuck before you move on</span></div></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><b>Assessment</b><span>Check it stuck before you move on</span></div></div>
         <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M10 9l5 3-5 3z"/></svg></span><div><b>Files from your tutor</b><span>Tutors can share materials as attachments</span></div></div>
         <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><b>Phone, tablet or laptop</b><span>Browser only, nothing to install</span></div></div>
       </div>
@@ -582,7 +588,7 @@ body.notes .spec{display:block}
         <ul class="brief-points">
           <li>Free to join and list classes for Admin-approved subjects</li>
           <li>Students pay before class starts</li>
-          <li>Built-in live video classroom, files, tests and chat in the browser</li>
+          <li>Built-in live video classroom, files, assessments and chat in the browser</li>
           <li>Interactive earnings calculator (Amount for one student × Total number of students)</li>
         </ul>
       </div>
