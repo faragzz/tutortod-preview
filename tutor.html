@@ -303,6 +303,8 @@ body.notes .spec{display:block}
 .card{background:var(--white);border-radius:var(--r);padding:26px;display:grid;gap:12px;align-content:start;border:1px solid var(--line)}
 .card h3{font-size:20px}.card p{font-size:15.5px}
 .card .tag{font-size:12.5px;font-weight:700;color:var(--green-dk);background:var(--green-tint);border-radius:999px;padding:3px 10px;justify-self:start}
+.card:has(.tag){display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.card:has(.tag) .tag{margin-top:auto}
 .seg{display:inline-flex;background:var(--white);border:1.5px solid #CFE0CB;border-radius:10px;padding:3px;gap:3px}
 .calc .seg label{cursor:pointer;font-size:14px}
 .seg input{position:absolute;opacity:0;width:1px;height:1px}
@@ -369,6 +371,17 @@ body.notes .spec{display:block}
 .cform input,.cform textarea{font:inherit;font-weight:400;padding:13px 14px;border:1.5px solid #d6ddd8;border-radius:10px;background:var(--white);color:var(--ink)}
 .cform input:focus,.cform textarea:focus{outline:3px solid var(--yellow);outline-offset:1px;border-color:var(--green)}
 .cform .btn{justify-self:start}
+
+/* brief (moved from student page) */
+.brief-box{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.brief-box.alt{background:var(--cream)}
+.brief-points{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.brief-points li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--text)}
+.brief-points li::before{content:"✓";color:var(--green);font-weight:800;flex-shrink:0}
+.brief-cta{background:var(--mint);border-radius:14px;padding:24px;display:grid;gap:14px;align-content:start}
+.brief-cta h3{font-size:20px;color:var(--ink)}
+.brief-cta p{font-size:14.5px;color:var(--muted)}
+@media(max-width:860px){.brief-box{grid-template-columns:1fr}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -406,11 +419,11 @@ body.notes .spec{display:block}
 
 <header class="site-h">
   <div class="wrap">
-    <a class="logo" href="./index.html" aria-label="TutorTod home"><svg><use href="#frog"/></svg><span><span class="t1">Tutor</span><span class="t2">Tod</span></span></a>
-    <nav class="site-nav" aria-label="Pages"><a href="./index.html">For Students</a><a href="./tutortod-tutor-lp-v6.html" class="active">For Tutors</a><a href="./tutortod-parent-lp-v8.html">For Parents</a><a href="#contact">Contact us</a></nav>
+    <a class="logo" href="./tutortod-student-lp.html" aria-label="TutorTod home"><svg><use href="#frog"/></svg><span><span class="t1">Tutor</span><span class="t2">Tod</span></span></a>
+    <nav class="site-nav" aria-label="Page"><a href="#contact">Contact us</a></nav>
     <span class="sp"></span>
     <div class="lang" role="group" aria-label="Language"><a href="#top" lang="en" aria-current="true">English</a><a href="#top" lang="ar" dir="rtl">العربية</a></div>
-    <a class="btn btn-green btn-sm reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="header">Start my application <svg><use href="#arrow"/></svg></a>
+    <a class="btn btn-green btn-sm reg" href="https://tutortod-next.vercel.app/en/send-otp?role=teacher" data-loc="header">Start my application <svg><use href="#arrow"/></svg></a>
   </div>
 </header>
 
@@ -424,7 +437,7 @@ body.notes .spec{display:block}
       <span class="eyebrow"><i></i>Founding tutors wanted · UAE &amp; Bahrain</span>
       <h1>Get paid to teach online, <span class="hl">without chasing students or fees.</span></h1>
       <p class="sub">TutorTod brings you students across the UAE and Bahrain, takes payment before every class and gives you the classroom. You set the price; earnings are paid according to the <span class="mark">Terms and Conditions</span>.</p>
-      <a class="btn btn-yellow reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="hero">Start my application <svg><use href="#arrow"/></svg></a>
+      <a class="btn btn-yellow reg" href="https://tutortod-next.vercel.app/en/send-otp?role=teacher" data-loc="hero">Start my application <svg><use href="#arrow"/></svg></a>
       <div class="cta-meta"><span>Free to join</span><span>Teach in languages you offer</span><span>Nothing to install</span></div>
       <p class="who"><b>Who can apply:</b> 18+, a diploma or recognised certificate in your subject, and a laptop with a camera. Full requirements below.</p>
     </div>
@@ -472,7 +485,7 @@ body.notes .spec{display:block}
       <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2.5-7.5z"/></svg></span><h3>TutorTod brings the students</h3><p>We run the student campaigns on Google, Meta and in schools across Bahrain and the UAE. You teach; we do the marketing.</p><span class="tag">[Launch month] onwards</span></div>
       <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l3 2 3.5-.3.8 3.4 3 1.9-1.3 3.3 1.3 3.3-3 1.9-.8 3.4L15 20l-3 2-3-2-3.5.3-.8-3.4-3-1.9L3 11.7 1.7 8.4l3-1.9.8-3.4L9 4z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Founding tutors go first</h3><p>Tutors approved before launch appear at the top of their subject when student campaigns start, and keep their reviews from day one.</p><span class="tag">Limited to launch subjects</span></div>
     </div>
-    <div class="center"><a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="students">Start my application <svg><use href="#arrow"/></svg></a></div>
+    <div class="center"><a class="btn btn-green reg" href="https://tutortod-next.vercel.app/en/send-otp?role=teacher" data-loc="students">Start my application <svg><use href="#arrow"/></svg></a></div>
     <div class="note"><h4>How you get students</h4><ul>
       <li>Answers the demand objection with the mechanism (search placement, TutorTod-funded student campaigns, founding-tutor placement) instead of a claim the platform can't prove yet.</li>
       <li><b>Demand line.</b> Once real tutor requests exist, set <code>REQUESTS</code> in the script and a line such as "Families in Bahrain are already asking for Maths tutors" appears under the heading. Hidden until true.</li>
@@ -506,7 +519,7 @@ body.notes .spec{display:block}
         <div class="r"><dt>Base class price × registered students (Terms and Conditions applied)</dt><dd id="o-class"></dd></div>
       </dl>
       <div class="tot" aria-live="polite"><span>Illustrative class total<small id="o-per"></small></span><b id="o-you"></b></div>
-      <a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="calculator" style="width:100%;margin-top:16px">Start my application <svg><use href="#arrow"/></svg></a>
+      <a class="btn btn-green reg" href="https://tutortod-next.vercel.app/en/send-otp?role=teacher" data-loc="calculator" style="width:100%;margin-top:16px">Start my application <svg><use href="#arrow"/></svg></a>
     </div>
     <div class="note" style="grid-column:1/-1"><h4>Earnings · CRO notes</h4><ul>
       <li><b>No 20%/80% on page.</b> Stakeholder rule: avoid stating platform fee %; calculator uses Base × registered students = total per T&amp;C.</li>
@@ -525,7 +538,7 @@ body.notes .spec{display:block}
       <div class="step"><div class="n">2</div><h3>Add your subjects and proof</h3><p>Write a short bio, pick your subjects and levels, and upload eligibility documents for each subject. Admin reviews and approves subjects before they appear on your profile.</p><span class="t">Usually within 3 days</span></div>
       <div class="step"><div class="n">3</div><h3>Publish your first class</h3><p>Set your price, schedule and capacity, publish classes for approved subjects, and appear in search.</p><span class="t">You choose the hours</span></div>
     </div>
-    <div class="center"><a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="steps">Start my application <svg><use href="#arrow"/></svg></a><div class="cta-meta"><span>Free to join</span><span>Certificates can be uploaded later</span></div></div>
+    <div class="center"><a class="btn btn-green reg" href="https://tutortod-next.vercel.app/en/send-otp?role=teacher" data-loc="steps">Start my application <svg><use href="#arrow"/></svg></a><div class="cta-meta"><span>Free to join</span><span>Certificates can be uploaded later</span></div></div>
     <div class="note"><h4>Steps · CRO notes</h4><ul>
       <li>Describes what actually happens on the registration page, so nobody feels tricked after the click.</li>
       <li>"Usually within 3 days" is a norm, not a guarantee, and is stated once.</li>
@@ -552,7 +565,7 @@ body.notes .spec{display:block}
       <h3>Launch subjects</h3>
       <div class="chips"><span class="chip">English</span><span class="chip">Mathematics</span><span class="chip">Physics</span><span class="chip">Chemistry</span><span class="chip">Biology</span><span class="chip">General Science</span><span class="chip soon">More subjects soon</span></div>
       <p>Founding tutors in these subjects are listed first when student campaigns start. If your subject is not here yet, apply anyway and choose "Other"; we open subjects as demand arrives.</p>
-      <a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="subjects" style="margin-top:20px;width:100%">Start my application <svg><use href="#arrow"/></svg></a>
+      <a class="btn btn-green reg" href="https://tutortod-next.vercel.app/en/send-otp?role=teacher" data-loc="subjects" style="margin-top:20px;width:100%">Start my application <svg><use href="#arrow"/></svg></a>
     </div>
     <div class="note" style="grid-column:1/-1"><h4>Who can apply</h4><ul>
       <li>18+ comes from the Terms for Tutors. The UAE permit note sits with the requirements because it's a real step for the largest audience.</li>
@@ -586,9 +599,9 @@ body.notes .spec{display:block}
 
 
 <!-- ACADEMIES -->
-<section class="s cream">
+<section>
   <div class="wrap">
-    <div class="head c"><div class="kicker">Academies</div><h2>Academies welcome</h2><p>Academy owners interested in offering courses on TutorTod can reach the team through the contact form. Admin creates the account and shares login credentials.</p></div>
+    <div class="head c"><div class="kicker">Academies</div><h2>Run courses with TutorTod</h2><p>Academy owners who want to collaborate and offer courses can reach the TutorTod team through the contact form. Admin creates the academy account and shares login details so you can manage the academy profile and add courses.</p></div>
     <div class="center"><a class="btn btn-green" href="#contact">Contact TutorTod <svg><use href="#arrow"/></svg></a></div>
   </div>
 </section>
@@ -610,12 +623,36 @@ body.notes .spec{display:block}
   </div>
 </section>
 
+<!-- TUTOR BRIEF -->
+<section class="s cream">
+  <div class="wrap">
+    <div class="brief-box">
+      <div>
+        <div class="kicker">For tutors</div>
+        <h2 style="font-size:clamp(28px,3.6vw,40px);margin-top:10px">Teach online on TutorTod, <span style="color:var(--green)">without chasing students or fees</span></h2>
+        <p style="margin-top:12px;font-size:16.5px">TutorTod brings you students, collects payment before every class, and gives you a browser classroom. You set your price; earnings follow the Terms and Conditions.</p>
+        <ul class="brief-points">
+          <li>Free to join and list classes for Admin-approved subjects</li>
+          <li>Students pay before class starts</li>
+          <li>Built-in live video classroom, files, assessments and chat in the browser</li>
+          <li>Interactive earnings calculator (Amount for one student × Total number of students)</li>
+        </ul>
+      </div>
+      <div class="brief-cta">
+        <h3>Want to know the tutor journey?</h3>
+        <p>See how you get students, try the earnings calculator, check eligibility requirements, and read the tutor FAQs.</p>
+        <a class="btn btn-yellow reg" href="https://tutortod-next.vercel.app/en/send-otp?role=teacher" data-loc="tutor_brief">Start my application <svg><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FINAL CTA -->
 <section class="wrap">
   <div class="final">
     <h2>Be one of the first tutors <span class="hl">students see in your subject.</span></h2>
     <p>Free to join. Students pay before class. Earnings per Terms and Conditions.</p>
-    <a class="btn btn-yellow reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="final">Start my application <svg><use href="#arrow"/></svg></a>
+    <a class="btn btn-yellow reg" href="https://tutortod-next.vercel.app/en/send-otp?role=teacher" data-loc="final">Start my application <svg><use href="#arrow"/></svg></a>
     <div class="cta-meta"><span>Free to join</span><span>Paid before you teach</span><span>Set your own price</span></div>
   </div>
   <div class="note"><h4>Final CTA</h4><ul><li>Repeats the one honest urgency on the page: founding-tutor placement.</li></ul></div>
@@ -678,7 +715,7 @@ body.notes .spec{display:block}
   </div>
 </footer>
 
-<div class="sticky"><a class="btn btn-green reg" href="https://www.tutortod.com/en/send-otp?role=teacher" data-loc="sticky_mobile">Start my application <svg><use href="#arrow"/></svg></a></div>
+<div class="sticky"><a class="btn btn-green reg" href="https://tutortod-next.vercel.app/en/send-otp?role=teacher" data-loc="sticky_mobile">Start my application <svg><use href="#arrow"/></svg></a></div>
 
 <!-- SPEC -->
 <section class="s spec" aria-label="Build specification">
